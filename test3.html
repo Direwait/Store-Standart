@@ -1,0 +1,1094 @@
+html_content = """
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтройМатериалы Ивацевичи — Всё для стройки и ремонта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f2a;
+            --primary-light: #2d8a42;
+            --accent: #e8b923;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 95, 42, 0.9) 0%, rgba(26, 26, 26, 0.85) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a5f2a" width="1200" height="800"/><g fill="none" stroke="%232d8a42" stroke-width="2" opacity="0.1"><path d="M0 400 Q300 300 600 400 T1200 400"/><path d="M0 500 Q300 400 600 500 T1200 500"/><path d="M0 300 Q300 200 600 300 T1200 300"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(232, 185, 35, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 40px 0;
+            position: relative;
+            z-index: 10;
+            margin-top: -60px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Advantages */
+        .advantages {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .advantage-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .advantage-item:hover {
+            transform: translateX(10px);
+        }
+
+        .advantage-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .advantage-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .advantage-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Products Preview */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            height: 180px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item div strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 3px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🏗️</div>
+                СтройМатериалы
+            </a>
+            <ul class="nav-links">
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#products">Товары</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <a href="tel:+375291234567" class="nav-phone">
+                📞 +375 (29) 123-45-67
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Работаем в Ивацевичах с 2010 года</div>
+            <h1>Всё для стройки и ремонта<br>в <span>Ивацевичах</span></h1>
+            <p class="hero-subtitle">Широкий ассортимент строительных материалов по доступным ценам. Доставка по району.
+                Опт и розница.</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">Смотреть каталог →</a>
+                <a href="#contact" class="btn btn-outline">Получить консультацию</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Лет на рынке</p>
+            </div>
+            <div class="stat-item">
+                <h3>5000+</h3>
+                <p>Наименований товаров</p>
+            </div>
+            <div class="stat-item">
+                <h3>3000+</h3>
+                <p>Довольных клиентов</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Приём заказов</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section" id="catalog">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Каталог</div>
+            <h2 class="section-title">Категории товаров</h2>
+            <p class="section-desc">В нашем магазине вы найдёте всё необходимое для строительства, ремонта и
+                благоустройства</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🧱</div>
+                <h3>Кирпич и блоки</h3>
+                <p>Керамический, силикатный, облицовочный кирпич, газобетонные блоки, керамзитобетон</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🪨</div>
+                <h3>Цемент и сыпучие</h3>
+                <p>Цемент М400-М500, песок, щебень, гравий, отсев, керамзит в мешках и навалом</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🔩</div>
+                <h3>Металлопрокат</h3>
+                <p>Арматура, уголок, швеллер, трубы профильные и круглые, сетка кладочная, проволока</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🔨</div>
+                <h3>Кровля и фасад</h3>
+                <p>Металлочерепица, профнастил, гидроизоляция, сайдинг, софиты, водосточные системы</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🚪</div>
+                <h3>Двери и окна</h3>
+                <p>Межкомнатные и входные двери, ПВХ-окна, подоконники, откосы, фурнитура</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🎨</div>
+                <h3>Отделочные материалы</h3>
+                <p>Обои, краски, штукатурка, гипсокартон, ламинат, плитка, плинтус, уголки</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🔌</div>
+                <h3>Электрика и сантехника</h3>
+                <p>Кабель, розетки, выключатели, трубы, фитинги, смесители, радиаторы, счётчики</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🛠️</div>
+                <h3>Инструменты</h3>
+                <p>Электроинструмент, ручной инструмент, расходники, крепёж, хозтовары</p>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <div class="category-icon">🌳</div>
+                <h3>Пиломатериалы</h3>
+                <p>Брус, доска, вагонка, блок-хаус, фанера, ДСП, ДВП, ОСП, погонаж</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section advantages" id="advantages">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Почему мы</div>
+            <h2 class="section-title">Наши преимущества</h2>
+            <p class="section-desc">Мы делаем всё, чтобы ваш ремонт и стройка прошли легко и выгодно</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">01</div>
+                <div class="advantage-content">
+                    <h3>Низкие цены от производителей</h3>
+                    <p>Прямые поставки от заводов-производителей без посредников. Регулярные акции и скидки для
+                        постоянных клиентов.</p>
+                </div>
+            </div>
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">02</div>
+                <div class="advantage-content">
+                    <h3>Доставка по Ивацевичскому району</h3>
+                    <p>Собственный автопарк грузовых машин. Доставка в день заказа или на следующий день. Разгрузка
+                        включена.</p>
+                </div>
+            </div>
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">03</div>
+                <div class="advantage-content">
+                    <h3>Большой склад в Ивацевичах</h3>
+                    <p>Всё в наличии на собственном складе. Не нужно ждать поставок — забирайте сразу или закажите
+                        доставку.</p>
+                </div>
+            </div>
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">04</div>
+                <div class="advantage-content">
+                    <h3>Бесплатная консультация специалиста</h3>
+                    <p>Поможем рассчитать количество материалов, подберём аналоги, проконсультируем по технологиям.</p>
+                </div>
+            </div>
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">05</div>
+                <div class="advantage-content">
+                    <h3>Оплата удобным способом</h3>
+                    <p>Наличные, банковская карта, безналичный расчёт с НДС, рассрочка, онлайн-оплата.</p>
+                </div>
+            </div>
+            <div class="advantage-item animate-on-scroll">
+                <div class="advantage-number">06</div>
+                <div class="advantage-content">
+                    <h3>Гарантия качества и возврат</h3>
+                    <p>Все товары сертифицированы. Возврат и обмен в течение 14 дней при сохранении товарного вида.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview -->
+    <section class="section" id="products">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Популярное</div>
+            <h2 class="section-title">Хиты продаж</h2>
+            <p class="section-desc">Самые востребованные товары среди наших клиентов в Ивацевичах</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">🧱</div>
+                <div class="product-info">
+                    <h4>Цемент М500 Д0</h4>
+                    <p class="product-price">от 12.50 BYN/мешок</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">🪨</div>
+                <div class="product-info">
+                    <h4>Щебень фракции 5-20</h4>
+                    <p class="product-price">от 28.00 BYN/тонна</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">🔩</div>
+                <div class="product-info">
+                    <h4>Арматура А500С Ø12</h4>
+                    <p class="product-price">от 3.80 BYN/п.м.</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">🌳</div>
+                <div class="product-info">
+                    <h4>Брус 150×150×6000</h4>
+                    <p class="product-price">от 45.00 BYN/шт</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#contact" class="btn btn-primary">Полный прайс-лист →</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Нужна помощь с выбором материалов?</h2>
+            <p>Наши специалисты бесплатно проконсультируют, рассчитают количество и подберут лучший вариант под ваш
+                бюджет</p>
+            <a href="#contact" class="btn btn-primary" style="background: white; color: var(--primary);">Оставить
+                заявку</a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Контакты</div>
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-desc">Приезжайте на склад, звоните или оставьте заявку — мы на связи!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info animate-on-scroll">
+                <h3>Наши контакты</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Адрес</strong>
+                        г. Ивацевичи, ул. Строительная, 15<br>
+                        (складской комплекс "СтройМаркет")
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Телефон</strong>
+                        +375 (29) 123-45-67 (МТС)<br>
+                        +375 (33) 987-65-43 (A1)
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <strong>Email</strong>
+                        info@stroymaterialy-ivacevichi.by
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <strong>Режим работы</strong>
+                        Пн–Пт: 8:00–19:00<br>
+                        Сб: 9:00–17:00, Вс: выходной
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form animate-on-scroll">
+                <h3 style="margin-bottom: 25px; font-size: 1.3rem;">Оставить заявку</h3>
+                <form onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+375 (__) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Что вас интересует?</label>
+                        <textarea placeholder="Опишите, какие материалы вам нужны и в каком количестве..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; justify-content: center;">Отправить заявку →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🏗️</div>
+                    СтройМатериалы
+                </a>
+                <p>Всё для стройки и ремонта в Ивацевичах и Ивацевичском районе. Оптовые и розничные продажи
+                    строительных материалов с доставкой.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Каталог</h4>
+                <ul>
+                    <li><a href="#">Кирпич и блоки</a></li>
+                    <li><a href="#">Цемент и сыпучие</a></li>
+                    <li><a href="#">Металлопрокат</a></li>
+                    <li><a href="#">Кровля и фасад</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Информация</h4>
+                <ul>
+                    <li><a href="#">О компании</a></li>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат товара</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+375291234567">+375 (29) 123-45-67</a></li>
+                    <li><a href="mailto:info@stroymaterialy-ivacevichi.by">info@stroymaterialy-ivacevichi.by</a></li>
+                    <li><a href="#">г. Ивацевичи, ул. Строительная, 15</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 СтройМатериалы Ивацевичи. Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 5px 30px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

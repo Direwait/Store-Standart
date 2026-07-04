@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтройМаркет Ивацевичи — стройматериалы от фундамента до декора</title>
+    <style>
+        /* Базовые настройки страницы */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: #c0392b;
+            /* Темно-красный цвет строймарок */
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .contacts-header {
+            text-align: right;
+        }
+
+        .phone-link {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .work-hours {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Главный баннер */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1200x500/2C3E50/FFFFFF?text=Склад+стройматериалов') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: #d35400;
+        }
+
+        /* Блок преимуществ */
+        .features {
+            background-color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-item i {
+            font-size: 3em;
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+
+        /* Каталог */
+        .catalog {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .category-info {
+            padding: 20px;
+        }
+
+        /* Услуги */
+        .services {
+            background-color: #ecf0f1;
+            padding: 50px 0;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #27ae60;
+            border-radius: 5px;
+        }
+
+        .service-item h3 {
+            margin-top: 0;
+            color: #27ae60;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: #34495e;
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        .social-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #95a5a6;
+            clear: both;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .contacts-header {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">
+                <!-- Замените ссылку на свой логотип -->
+                <img src="https://via.placeholder.com/80x60/FFF/000?text=S+M" alt="Логотип СтройМаркет">
+                <span><strong>СтройМаркет</strong> Ивацевичи</span>
+            </div>
+            <div class="contacts-header">
+                <a href="tel:+375291234567" class="phone-link">+375 (29) 123-45-67</a><br>
+                <span class="work-hours">Пн–Пт: 9:00–18:00 | Сб: 9:00–15:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <h1>Всё для стройки и ремонта в Ивацевичах</h1>
+        <p>Цемент М500, сухие смеси, пиломатериалы, кровля и инструменты. Прямые поставки со склада.</p>
+        <a href="#catalog" class="cta-button">Смотреть каталог</a>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container">
+            <h2>Почему нам доверяют строительство?</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i>🏭</i>
+                    <h3>Свой склад</h3>
+                    <p>Ул. Заводская, 42А. Самые ходовые позиции всегда в наличии.</p>
+                </div>
+                <div class="feature-item">
+                    <i>🚛</i>
+                    <h3>Доставка по району</h3>
+                    <p>Привезем в Телеханы, Коссово, Вольную и любую деревню района.</p>
+                </div>
+                <div class="feature-item">
+                    <i>💰</i>
+                    <h3>Честные цены</h3>
+                    <p>Работаем напрямую с заводами Беларуси. Нет переплат посредникам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <h2 class="section-title">Каталог товаров</h2>
+            <ul class="category-list">
+                <li class="category-card">
+                    <!-- Замените ссылку на изображение категории -->
+                    <img src="https://via.placeholder.com/400x180/3498db/FFFFFF?text=Смеси+и+цемент" alt="Сухие смеси">
+                    <div class="category-info">
+                        <h3>Сухие смеси и цемент</h3>
+                        <p>Клей для плитки, штукатурка, пескобетон, цемент М500.</p>
+                        <a href="#" style="color:#c0392b;">Выбрать &rarr;</a>
+                    </div>
+                </li>
+                <li class="category-card">
+                    <img src="https://via.placeholder.com/400x180/27ae60/FFFFFF?text=Древесина" alt="Пиломатериалы">
+                    <div class="category-info">
+                        <h3>Пиломатериалы</h3>
+                        <p>Брус, доска обрезная, фанера, ОСБ-плиты. Поможем распилить.</p>
+                        <a href="#" style="color:#c0392b;">Выбрать &rarr;</a>
+                    </div>
+                </li>
+                <li class="category-card">
+                    <img src="https://via.placeholder.com/400x180/f39c12/FFFFFF?text=Кровля" alt="Кровельные материалы">
+                    <div class="category-info">
+                        <h3>Кровля и изоляция</h3>
+                        <p>Металлочерепица, профнастил, рубероид, утеплитель Isover.</p>
+                        <a href="#" style="color:#c0392b;">Выбрать &rarr;</a>
+                    </div>
+                </li>
+                <li class="category-card">
+                    <img src="https://via.placeholder.com/400x180/9b59b6/FFFFFF?text=Инструмент" alt="Инструменты">
+                    <div class="category-info">
+                        <h3>Инструмент и крепеж</h3>
+                        <p>Дрели, уровни, саморезы, гвозди, малярный инструмент.</p>
+                        <a href="#" style="color:#c0392b;">Выбрать &rarr;</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <ul class="service-list">
+                <li class="service-item">
+                    <h3>Доставка манипулятором</h3>
+                    <p>Аккуратно выгрузим поддоны с кирпичом или блоки точно в указанное место.</p>
+                </li>
+                <li class="service-item">
+                    <h3>Колеровка красок</h3>
+                    <p>Подберем любой оттенок по вееру RAL или NCS прямо при вас.</p>
+                </li>
+                <li class="service-item">
+                    <h3>Расчет сметы</h3>
+                    <p>Присылайте проект дома — посчитаем точное количество мешков и листов.</p>
+                </li>
+                <li class="service-item">
+                    <h3>Помощь грузчиков</h3>
+                    <p>Поднимем тяжелые стройматериалы на этаж частного дома или квартиры.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ / ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Адрес и контакты</h3>
+                    <p><strong>Магазин-склад:</strong> г. Ивацевичи, ул. Заводская, 42А<br>
+                        (Район бывшей базы Райпо)</p>
+                    <p><strong>Телефоны:</strong><br>
+                        Отдел продаж: +375 (29) 123-45-67<br>
+                        Доставка: +375 (33) 765-43-21</p>
+                    <p>Мессенджеры: Telegram, Viber</p>
+                </div>
+                <div class="map">
+                    <h3>Где мы находимся</h3>
+                    <!-- Координаты заменены на примерное местоположение въезда в промзону Ивацевичей. Обязательно вставьте свою точку! -->
+                    <iframe
+                        src="https://yandex.ru/map-widget/v1/?um=constructor%3Afa5b1a2b3c4d5e6f7g8h9i0j&source=constructor"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Магазин "СтройМаркет". Все права защищены.<br>
+                Информация на сайте не является публичной офертой.
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

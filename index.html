@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стандарт - Строительные материалы</title>
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Nunito+Sans:opsz,wght@6..12,400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Базовый сброс и переменные */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Nunito Sans", sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Утилиты (аналог Tailwind) */
+        .max-w-7xl {
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .md\:px-8 {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .py-5 {
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .py-8 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .py-12 {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .py-20 {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .py-24 {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+
+        .pt-32 {
+            padding-top: 8rem;
+        }
+
+        .pb-20 {
+            padding-bottom: 5rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .gap-5 {
+            gap: 1.25rem;
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .gap-16 {
+            gap: 4rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .items-end {
+            align-items: flex-end;
+        }
+
+        .items-start {
+            align-items: flex-start;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sm\:grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .md\:grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .md\:grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .md\:grid-cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .lg\:grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .lg\:grid-cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .gap-px {
+            gap: 1px;
+        }
+
+        .divide-x>*:not(:last-child) {
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .divide-y>*:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .w-8 {
+            width: 2rem;
+        }
+
+        .w-9 {
+            width: 2.25rem;
+        }
+
+        .w-10 {
+            width: 2.5rem;
+        }
+
+        .w-12 {
+            width: 3rem;
+        }
+
+        .w-40 {
+            width: 10rem;
+        }
+
+        .w-1\/2 {
+            width: 50%;
+        }
+
+        .h-0\.5 {
+            height: 0.125rem;
+        }
+
+        .h-1 {
+            height: 0.25rem;
+        }
+
+        .h-8 {
+            height: 2rem;
+        }
+
+        .h-9 {
+            height: 2.25rem;
+        }
+
+        .h-10 {
+            height: 2.5rem;
+        }
+
+        .h-12 {
+            height: 3rem;
+        }
+
+        .h-16 {
+            height: 4rem;
+        }
+
+        .h-full {
+            height: 100%;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .min-h-\[92vh\] {
+            min-height: 92vh;
+        }
+
+        .aspect-\[4\/3\] {
+            aspect-ratio: 4 / 3;
+        }
+
+        .object-cover {
+            object-fit: cover;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        .overflow-x-hidden {
+            overflow-x: hidden;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .sticky {
+            position: sticky;
+        }
+
+        .top-0 {
+            top: 0;
+        }
+
+        .bottom-0 {
+            bottom: 0;
+        }
+
+        .right-0 {
+            right: 0;
+        }
+
+        .left-0 {
+            left: 0;
+        }
+
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .z-10 {
+            z-index: 10;
+        }
+
+        .z-50 {
+            z-index: 50;
+        }
+
+        .bg-background {
+            background-color: #ffffff;
+        }
+
+        .bg-primary {
+            background-color: #1e293b;
+        }
+
+        .bg-secondary {
+            background-color: #f1f5f9;
+        }
+
+        .bg-accent {
+            background-color: #f97316;
+        }
+
+        .bg-card {
+            background-color: #ffffff;
+        }
+
+        .bg-muted {
+            background-color: #e2e8f0;
+        }
+
+        .bg-border {
+            background-color: #cbd5e1;
+        }
+
+        .bg-white {
+            background-color: #ffffff;
+        }
+
+        .bg-primary\/40 {
+            background-color: rgba(30, 41, 59, 0.4);
+        }
+
+        .bg-accent\/10 {
+            background-color: rgba(249, 115, 22, 0.1);
+        }
+
+        .bg-accent\/90 {
+            background-color: rgba(249, 115, 22, 0.9);
+        }
+
+        .bg-gradient-to-t {
+            background-image: linear-gradient(to top, var(--tw-gradient-stops));
+        }
+
+        .from-primary {
+            --tw-gradient-from: #1e293b;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent);
+        }
+
+        .via-primary\/60 {
+            --tw-gradient-stops: var(--tw-gradient-from), rgba(30, 41, 59, 0.6), var(--tw-gradient-to, transparent);
+        }
+
+        .to-transparent {
+            --tw-gradient-to: transparent;
+        }
+
+        .text-foreground {
+            color: #1a1a1a;
+        }
+
+        .text-primary-foreground {
+            color: #f8fafc;
+        }
+
+        .text-accent {
+            color: #f97316;
+        }
+
+        .text-white {
+            color: #ffffff;
+        }
+
+        .text-muted-foreground {
+            color: #64748b;
+        }
+
+        .text-primary-foreground\/70 {
+            color: rgba(248, 250, 252, 0.7);
+        }
+
+        .text-primary-foreground\/80 {
+            color: rgba(248, 250, 252, 0.8);
+        }
+
+        .text-primary-foreground\/50 {
+            color: rgba(248, 250, 252, 0.5);
+        }
+
+        .text-primary-foreground\/30 {
+            color: rgba(248, 250, 252, 0.3);
+        }
+
+        .text-primary-foreground\/60 {
+            color: rgba(248, 250, 252, 0.6);
+        }
+
+        .text-accent-foreground {
+            color: #ffffff;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+            line-height: 1rem;
+        }
+
+        .text-base {
+            font-size: 1rem;
+            line-height: 1.5rem;
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+        }
+
+        .font-black {
+            font-weight: 900;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+        }
+
+        .tracking-tight {
+            letter-spacing: -0.02em;
+        }
+
+        .tracking-wider {
+            letter-spacing: 0.05em;
+        }
+
+        .tracking-widest {
+            letter-spacing: 0.1em;
+        }
+
+        .leading-none {
+            line-height: 1;
+        }
+
+        .leading-tight {
+            line-height: 1.25;
+        }
+
+        .leading-relaxed {
+            line-height: 1.625;
+        }
+
+        .border {
+            border-width: 1px;
+            border-style: solid;
+            border-color: #cbd5e1;
+        }
+
+        .border-border {
+            border-color: #cbd5e1;
+        }
+
+        .border-2 {
+            border-width: 2px;
+            border-style: solid;
+        }
+
+        .border-transparent {
+            border-color: transparent;
+        }
+
+        .border-accent {
+            border-color: #f97316;
+        }
+
+        .border-primary-foreground\/40 {
+            border-color: rgba(248, 250, 252, 0.4);
+        }
+
+        .border-b {
+            border-bottom-width: 1px;
+            border-style: solid;
+        }
+
+        .border-t {
+            border-top-width: 1px;
+            border-style: solid;
+        }
+
+        .border-primary-foreground\/10 {
+            border-color: rgba(248, 250, 252, 0.1);
+        }
+
+        .border-primary {
+            border-color: #1e293b;
+        }
+
+        .border-border {
+            border-color: #cbd5e1;
+        }
+
+        .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .transition-colors {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-duration: 200ms;
+        }
+
+        .transition-transform {
+            transition-property: transform;
+            transition-duration: 300ms;
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-duration: 200ms;
+        }
+
+        .hover\:bg-accent:hover {
+            background-color: #f97316;
+        }
+
+        .hover\:bg-orange-600:hover {
+            background-color: #ea580c;
+        }
+
+        .hover\:bg-primary:hover {
+            background-color: #1e293b;
+        }
+
+        .hover\:bg-white:hover {
+            background-color: #ffffff;
+        }
+
+        .hover\:text-accent:hover {
+            color: #f97316;
+        }
+
+        .hover\:text-foreground:hover {
+            color: #1a1a1a;
+        }
+
+        .hover\:text-white:hover {
+            color: #ffffff;
+        }
+
+        .hover\:border-accent:hover {
+            border-color: #f97316;
+        }
+
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+
+        .group-hover\:w-full:hover .group-hover\:w-full {
+            width: 100%;
+        }
+
+        .group-hover\:bg-accent:hover .group-hover\:bg-accent {
+            background-color: #f97316;
+        }
+
+        .group-hover\:bg-primary\/20:hover .group-hover\:bg-primary\/20 {
+            background-color: rgba(30, 41, 59, 0.2);
+        }
+
+        .group-hover\:text-primary-foreground:hover .group-hover\:text-primary-foreground {
+            color: #f8fafc;
+        }
+
+        .group-hover\:text-primary-foreground\/60:hover .group-hover\:text-primary-foreground\/60 {
+            color: rgba(248, 250, 252, 0.6);
+        }
+
+        .group-hover\:text-white:hover .group-hover\:text-white {
+            color: #ffffff;
+        }
+
+        .focus\:outline-none:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+
+        .focus\:border-accent:focus {
+            border-color: #f97316;
+        }
+
+        .focus\:ring-1:focus {
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+        }
+
+        .focus\:ring-accent:focus {
+            --tw-ring-color: #f97316;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .block {
+            display: block;
+        }
+
+        .inline-block {
+            display: inline-block;
+        }
+
+        .shrink-0 {
+            flex-shrink: 0;
+        }
+
+        .whitespace-nowrap {
+            white-space: nowrap;
+        }
+
+        .resize-none {
+            resize: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .underline {
+            text-decoration-line: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .md\:flex {
+            display: flex;
+        }
+
+        .md\:hidden {
+            display: none;
+        }
+
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+        }
+
+        .bg-primary-foreground\/10 {
+            background-color: rgba(248, 250, 252, 0.1);
+        }
+
+        .bg-primary\/40 {
+            background-color: rgba(30, 41, 59, 0.4);
+        }
+
+        .bg-primary\/60 {
+            background-color: rgba(30, 41, 59, 0.6);
+        }
+
+        .bg-primary-foreground\/20 {
+            background-color: rgba(248, 250, 252, 0.2);
+        }
+
+        .bg-white\/10 {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .border-white\/20 {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .border-white\/30 {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .border-white {
+            border-color: #ffffff;
+        }
+
+        .text-white\/80 {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .text-white\/70 {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .text-white\/60 {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .text-white\/30 {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .text-black {
+            color: #000000;
+        }
+
+        .fill-accent {
+            fill: #f97316;
+        }
+
+        .stroke-accent {
+            stroke: #f97316;
+        }
+
+        /* Кастомные стили */
+        .font-barlow {
+            font-family: 'Barlow Condensed', sans-serif;
+        }
+
+        .clip-polygon {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%);
+        }
+
+        @media (min-width: 768px) {
+            .md\:px-8 {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            .md\:flex {
+                display: flex;
+            }
+
+            .md\:hidden {
+                display: none;
+            }
+
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Контейнер -->
+    <div id="container">
+        <div class="tailwind">
+            <div id="fig-code-root" style="height: 100%;">
+
+                <!-- Основная страница -->
+                <div class="min-h-screen bg-background text-foreground overflow-x-hidden"
+                    style="font-family: 'Nunito Sans', sans-serif;">
+
+                    <!-- Верхняя планка -->
+                    <div class="bg-primary text-primary-foreground text-sm py-2 px-4 md:px-8">
+                        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-6">
+                                <span class="flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-map-pin opacity-60">
+                                        <path
+                                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                        </path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    ул. Промышленная, 14, Новосибирск
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-clock opacity-60">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    Пн–Сб: 8:00–19:00, Вс: 9:00–17:00
+                                </span>
+                            </div>
+                            <a href="tel:+73833330000"
+                                class="flex items-center gap-1.5 font-semibold hover:text-accent transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-phone">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                                +7 (383) 333-00-00
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Навигация -->
+                    <nav class="sticky top-0 z-50 bg-card border-b border-border shadow-sm">
+                        <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+                            <a href="#hero" class="flex items-center gap-2.5 group">
+                                <div class="w-9 h-9 bg-accent flex items-center justify-center clip-polygon">
+                                    <span class="text-white font-black text-sm leading-none font-barlow">С</span>
+                                </div>
+                                <span class="text-xl font-black tracking-tight font-barlow"
+                                    style="letter-spacing: 0.04em;">СТАНДАРТ</span>
+                            </a>
+                            <ul class="hidden md:flex items-center gap-8">
+                                <li><a href="#hero"
+                                        class="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider">Главная</a>
+                                </li>
+                                <li><a href="#catalog"
+                                        class="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider">Каталог</a>
+                                </li>
+                                <li><a href="#about"
+                                        class="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider">О
+                                        нас</a></li>
+                                <li><a href="#services"
+                                        class="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider">Услуги</a>
+                                </li>
+                                <li><a href="#contacts"
+                                        class="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider">Контакты</a>
+                                </li>
+                            </ul>
+                            <a href="tel:+73833330000"
+                                class="hidden md:flex items-center gap-2 bg-accent text-accent-foreground px-4 py-2 text-sm font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-phone">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                                Позвонить
+                            </a>
+                            <button class="md:hidden p-2 text-foreground">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-menu">
+                                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </nav>
+
+                    <!-- Hero -->
+                    <section id="hero" class="relative min-h-[92vh] flex items-end overflow-hidden bg-primary">
+                        <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=1600&h=1000&fit=crop&auto=format"
+                            alt="Строительная площадка" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent"></div>
+                        <div class="absolute top-0 right-0 w-2 h-full bg-accent"></div>
+                        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pb-20 pt-32 w-full">
+                            <div class="max-w-3xl">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-12 h-0.5 bg-accent"></div>
+                                    <span
+                                        class="text-accent text-sm font-bold uppercase tracking-widest font-barlow">Строительные
+                                        материалы</span>
+                                </div>
+                                <h1 class="text-primary-foreground font-black leading-none mb-6 font-barlow"
+                                    style="font-size: clamp(3rem, 10vw, 7.5rem); letter-spacing: 0.02em;">
+                                    ВСЁ ДЛЯ<br>
+                                    <span class="text-accent">СТРОИ­ТЕЛЬСТВА</span><br>
+                                    В ОДНОМ МЕСТЕ
+                                </h1>
+                                <p class="text-primary-foreground/70 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+                                    Магазин «Стандарт» — ваш надёжный поставщик стройматериалов с 2009&nbsp;года. Более
+                                    1&nbsp;200 наименований товаров в наличии и под заказ.</p>
+                                <div class="flex flex-wrap gap-4">
+                                    <a href="#catalog"
+                                        class="flex items-center gap-2 bg-accent text-white px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-orange-600 transition-colors">
+                                        Смотреть каталог
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-arrow-right">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                    <a href="#contacts"
+                                        class="flex items-center gap-2 border-2 border-primary-foreground/40 text-primary-foreground px-8 py-4 font-bold uppercase tracking-wider text-sm hover:border-accent hover:text-accent transition-colors">
+                                        Связаться с нами
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-accent/90 backdrop-blur-sm">
+                            <div class="max-w-7xl mx-auto px-4 md:px-8">
+                                <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/20">
+                                    <div class="py-5 px-6 text-white">
+                                        <div class="text-3xl font-black leading-none font-barlow">15+</div>
+                                        <div class="text-white/80 text-xs mt-1 uppercase tracking-wider">лет на рынке
+                                        </div>
+                                    </div>
+                                    <div class="py-5 px-6 text-white">
+                                        <div class="text-3xl font-black leading-none font-barlow">1 200+</div>
+                                        <div class="text-white/80 text-xs mt-1 uppercase tracking-wider">наименований
+                                            товаров</div>
+                                    </div>
+                                    <div class="py-5 px-6 text-white">
+                                        <div class="text-3xl font-black leading-none font-barlow">8 000+</div>
+                                        <div class="text-white/80 text-xs mt-1 uppercase tracking-wider">довольных
+                                            клиентов</div>
+                                    </div>
+                                    <div class="py-5 px-6 text-white">
+                                        <div class="text-3xl font-black leading-none font-barlow">50+</div>
+                                        <div class="text-white/80 text-xs mt-1 uppercase tracking-wider">
+                                            партнёров-производителей</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Каталог -->
+                    <section id="catalog" class="py-24 px-4 md:px-8">
+                        <div class="max-w-7xl mx-auto">
+                            <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-8 h-0.5 bg-accent"></div>
+                                        <span
+                                            class="text-accent text-xs font-bold uppercase tracking-widest">Ассортимент</span>
+                                    </div>
+                                    <h2 class="font-black leading-none font-barlow"
+                                        style="font-size: clamp(2rem, 6vw, 4rem);">КАТАЛОГ<br>ПРОДУКЦИИ</h2>
+                                </div>
+                                <a href="#contacts"
+                                    class="flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-accent transition-colors uppercase tracking-wider">
+                                    Весь каталог <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-chevron-right">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                <!-- Карточка 1 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&auto=format"
+                                            alt="Кирпич и блоки"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">Кирпич и
+                                                    блоки</h3>
+                                                <p class="text-muted-foreground text-sm">Керамический, силикатный,
+                                                    газобетон</p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">240+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                                <!-- Карточка 2 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop&auto=format"
+                                            alt="Цемент и смеси"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">Цемент и
+                                                    смеси</h3>
+                                                <p class="text-muted-foreground text-sm">Цемент, штукатурки, затирки</p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">180+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                                <!-- Карточка 3 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1615811648500-51e07a929da4?w=600&h=400&fit=crop&auto=format"
+                                            alt="Металлопрокат"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">
+                                                    Металлопрокат</h3>
+                                                <p class="text-muted-foreground text-sm">Арматура, профиль, листовой
+                                                    прокат</p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">320+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                                <!-- Карточка 4 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=400&fit=crop&auto=format"
+                                            alt="Отделочные материалы"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">Отделочные
+                                                    материалы</h3>
+                                                <p class="text-muted-foreground text-sm">Плитка, ламинат, краски, обои
+                                                </p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">500+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                                <!-- Карточка 5 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1542621334-a254cf47733d?w=600&h=400&fit=crop&auto=format"
+                                            alt="Кровельные материалы"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">Кровельные
+                                                    материалы</h3>
+                                                <p class="text-muted-foreground text-sm">Профнастил, металлочерепица,
+                                                    ондулин</p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">140+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                                <!-- Карточка 6 -->
+                                <a href="#contacts"
+                                    class="group relative overflow-hidden bg-card border border-border block">
+                                    <div class="aspect-[4/3] overflow-hidden bg-muted">
+                                        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=400&fit=crop&auto=format"
+                                            alt="Утеплители"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors duration-300">
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-start justify-between">
+                                            <div>
+                                                <h3 class="font-black text-xl leading-tight mb-1 font-barlow">Утеплители
+                                                </h3>
+                                                <p class="text-muted-foreground text-sm">Минвата, пенопласт, эковата</p>
+                                            </div>
+                                            <span
+                                                class="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 whitespace-nowrap ml-3">90+
+                                                товаров</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300">
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- О нас -->
+                    <section id="about" class="bg-primary text-primary-foreground py-24 px-4 md:px-8">
+                        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-8 h-0.5 bg-accent"></div>
+                                    <span class="text-accent text-xs font-bold uppercase tracking-widest">О
+                                        компании</span>
+                                </div>
+                                <h2 class="font-black leading-none mb-8 font-barlow"
+                                    style="font-size: clamp(2.2rem, 5vw, 3.5rem);">СТРОИМ ДОВЕРИЕ<br>С 2009 ГОДА</h2>
+                                <p class="text-primary-foreground/70 leading-relaxed mb-5 text-base">«Стандарт» — один
+                                    из ведущих поставщиков строительных материалов в Новосибирске и области. За 15 лет
+                                    работы мы выстроили прочные партнёрства с ведущими отечественными и зарубежными
+                                    производителями.</p>
+                                <p class="text-primary-foreground/70 leading-relaxed mb-10 text-base">Наша миссия —
+                                    обеспечить строителей и домовладельцев качественными материалами по честным ценам, с
+                                    профессиональными консультациями и надёжной логистикой.</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-check-big text-accent mt-0.5 shrink-0">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span
+                                            class="text-primary-foreground/80 text-sm leading-relaxed">Сертифицированные
+                                            материалы от проверенных производителей</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-check-big text-accent mt-0.5 shrink-0">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span class="text-primary-foreground/80 text-sm leading-relaxed">Собственный
+                                            склад 5 000 м² — большинство товаров в наличии</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-check-big text-accent mt-0.5 shrink-0">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span class="text-primary-foreground/80 text-sm leading-relaxed">Гибкие условия
+                                            для оптовых покупателей и подрядчиков</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-check-big text-accent mt-0.5 shrink-0">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span class="text-primary-foreground/80 text-sm leading-relaxed">Работаем с
+                                            юридическими и физическими лицами</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&h=600&fit=crop&auto=format"
+                                    alt="Склад строительных материалов" class="w-full object-cover">
+                                <div class="absolute -bottom-6 -left-6 bg-accent p-6 w-40">
+                                    <div class="text-white font-black text-4xl leading-none font-barlow">15</div>
+                                    <div class="text-white/80 text-xs uppercase tracking-wide mt-1">лет опыта</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Преимущества -->
+                    <section id="services" class="py-24 px-4 md:px-8">
+                        <div class="max-w-7xl mx-auto">
+                            <div class="text-center mb-16">
+                                <div class="flex items-center justify-center gap-3 mb-3">
+                                    <div class="w-8 h-0.5 bg-accent"></div>
+                                    <span class="text-accent text-xs font-bold uppercase tracking-widest">Почему
+                                        мы</span>
+                                    <div class="w-8 h-0.5 bg-accent"></div>
+                                </div>
+                                <h2 class="font-black leading-none font-barlow"
+                                    style="font-size: clamp(2rem, 5vw, 3.5rem);">НАШИ ПРЕИМУЩЕСТВА</h2>
+                            </div>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+                                <div class="bg-card p-8 group hover:bg-primary transition-colors duration-300">
+                                    <div
+                                        class="w-12 h-12 bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-truck text-accent group-hover:text-white transition-colors duration-300">
+                                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                                            <path d="M15 18H9"></path>
+                                            <path
+                                                d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14">
+                                            </path>
+                                            <circle cx="17" cy="18" r="2"></circle>
+                                            <circle cx="7" cy="18" r="2"></circle>
+                                        </svg>
+                                    </div>
+                                    <h3
+                                        class="font-black text-xl mb-3 leading-tight group-hover:text-primary-foreground transition-colors font-barlow">
+                                        Доставка по городу</h3>
+                                    <p
+                                        class="text-muted-foreground text-sm leading-relaxed group-hover:text-primary-foreground/60 transition-colors">
+                                        Собственный автопарк. Доставка в день заказа при наличии товара на складе.</p>
+                                </div>
+                                <div class="bg-card p-8 group hover:bg-primary transition-colors duration-300">
+                                    <div
+                                        class="w-12 h-12 bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-shield text-accent group-hover:text-white transition-colors duration-300">
+                                            <path
+                                                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h3
+                                        class="font-black text-xl mb-3 leading-tight group-hover:text-primary-foreground transition-colors font-barlow">
+                                        Гарантия качества</h3>
+                                    <p
+                                        class="text-muted-foreground text-sm leading-relaxed group-hover:text-primary-foreground/60 transition-colors">
+                                        Работаем только с сертифицированными производителями. Все товары имеют
+                                        документы.</p>
+                                </div>
+                                <div class="bg-card p-8 group hover:bg-primary transition-colors duration-300">
+                                    <div
+                                        class="w-12 h-12 bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-wrench text-accent group-hover:text-white transition-colors duration-300">
+                                            <path
+                                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h3
+                                        class="font-black text-xl mb-3 leading-tight group-hover:text-primary-foreground transition-colors font-barlow">
+                                        Консультация специалиста</h3>
+                                    <p
+                                        class="text-muted-foreground text-sm leading-relaxed group-hover:text-primary-foreground/60 transition-colors">
+                                        Технические консультанты помогут подобрать материалы под ваш проект и бюджет.
+                                    </p>
+                                </div>
+                                <div class="bg-card p-8 group hover:bg-primary transition-colors duration-300">
+                                    <div
+                                        class="w-12 h-12 bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-package text-accent group-hover:text-white transition-colors duration-300">
+                                            <path
+                                                d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z">
+                                            </path>
+                                            <path d="M12 22V12"></path>
+                                            <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                                            <path d="m7.5 4.27 9 5.15"></path>
+                                        </svg>
+                                    </div>
+                                    <h3
+                                        class="font-black text-xl mb-3 leading-tight group-hover:text-primary-foreground transition-colors font-barlow">
+                                        Оптовые поставки</h3>
+                                    <p
+                                        class="text-muted-foreground text-sm leading-relaxed group-hover:text-primary-foreground/60 transition-colors">
+                                        Специальные условия для строительных компаний и бригад. Отсрочка платежа.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Отзывы -->
+                    <section class="py-24 px-4 md:px-8 bg-secondary">
+                        <div class="max-w-7xl mx-auto">
+                            <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-8 h-0.5 bg-accent"></div>
+                                        <span
+                                            class="text-accent text-xs font-bold uppercase tracking-widest">Отзывы</span>
+                                    </div>
+                                    <h2 class="font-black leading-none font-barlow"
+                                        style="font-size: clamp(2rem, 5vw, 3.5rem);">ЧТО ГОВОРЯТ<br>НАШИ КЛИЕНТЫ</h2>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="w-8 h-1 transition-all bg-accent w-12"></button>
+                                    <button class="w-8 h-1 transition-all bg-border"></button>
+                                    <button class="w-8 h-1 transition-all bg-border"></button>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-5">
+                                <div
+                                    class="bg-card p-7 border-2 cursor-pointer transition-all duration-200 border-accent">
+                                    <div class="flex gap-0.5 mb-5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-foreground/80 leading-relaxed mb-6 text-sm">“Работаем с «Стандартом»
+                                        уже 4 года. Надёжный поставщик — всё по документам, доставка точно в срок.
+                                        Рекомендую коллегам.”</p>
+                                    <div class="border-t border-border pt-5">
+                                        <div class="font-bold text-sm">Андрей Кравченко</div>
+                                        <div class="text-muted-foreground text-xs mt-0.5">Прораб, ООО «СтройГрупп»</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-card p-7 border-2 cursor-pointer transition-all duration-200 border-transparent">
+                                    <div class="flex gap-0.5 mb-5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-foreground/80 leading-relaxed mb-6 text-sm">“Строила дом своей мечты
+                                        — менеджеры помогли правильно рассчитать количество материалов, сэкономила на
+                                        закупках прилично.”</p>
+                                    <div class="border-t border-border pt-5">
+                                        <div class="font-bold text-sm">Марина Соколова</div>
+                                        <div class="text-muted-foreground text-xs mt-0.5">Частный застройщик</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-card p-7 border-2 cursor-pointer transition-all duration-200 border-transparent">
+                                    <div class="flex gap-0.5 mb-5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-star fill-accent text-accent">
+                                            <path
+                                                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-foreground/80 leading-relaxed mb-6 text-sm">“Огромный выбор
+                                        отделочных материалов. Нашёл редкий итальянский керамогранит, которого не было
+                                        ни в одном другом магазине города.”</p>
+                                    <div class="border-t border-border pt-5">
+                                        <div class="font-bold text-sm">Дмитрий Белов</div>
+                                        <div class="text-muted-foreground text-xs mt-0.5">Дизайнер интерьеров</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA Блок -->
+                    <section class="py-20 px-4 md:px-8 bg-accent relative overflow-hidden">
+                        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-10"
+                            style="background-image: repeating-linear-gradient(45deg, rgb(255, 255, 255), rgb(255, 255, 255) 1px, transparent 1px, transparent 24px);">
+                        </div>
+                        <div class="max-w-7xl mx-auto relative z-10 flex flex-wrap items-center justify-between gap-8">
+                            <div>
+                                <h2 class="text-white font-black leading-none mb-3 font-barlow"
+                                    style="font-size: clamp(2rem, 5vw, 3rem);">НУЖНА КОНСУЛЬТАЦИЯ<br>ИЛИ РАСЧЁТ СМЕТЫ?
+                                </h2>
+                                <p class="text-white/80 text-base max-w-lg">Наши специалисты помогут подобрать
+                                    материалы, рассчитают нужное количество и предложат лучшую цену для вашего проекта.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="tel:+73833330000"
+                                    class="flex items-center gap-2 bg-white text-accent px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-primary hover:text-white transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-phone">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                        </path>
+                                    </svg>
+                                    Позвонить сейчас
+                                </a>
+                                <a href="#contacts"
+                                    class="flex items-center gap-2 border-2 border-white text-white px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-white hover:text-accent transition-colors">
+                                    Написать нам
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Контакты -->
+                    <section id="contacts" class="py-24 px-4 md:px-8">
+                        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-8 h-0.5 bg-accent"></div>
+                                    <span
+                                        class="text-accent text-xs font-bold uppercase tracking-widest">Контакты</span>
+                                </div>
+                                <h2 class="font-black leading-none mb-10 font-barlow"
+                                    style="font-size: clamp(2rem, 5vw, 3.5rem);">КАК НАС<br>НАЙТИ</h2>
+                                <div class="space-y-7">
+                                    <div class="flex gap-5">
+                                        <div class="w-10 h-10 bg-accent/10 flex items-center justify-center shrink-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-map-pin text-accent">
+                                                <path
+                                                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                                </path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-sm uppercase tracking-wider mb-1">Адрес</div>
+                                            <p class="text-muted-foreground text-sm leading-relaxed">г. Новосибирск, ул.
+                                                Промышленная, 14<br>(рядом с ост. «Промзона»)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-5">
+                                        <div class="w-10 h-10 bg-accent/10 flex items-center justify-center shrink-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-phone text-accent">
+                                                <path
+                                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                                </path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-sm uppercase tracking-wider mb-1">Телефон</div>
+                                            <a href="tel:+73833330000"
+                                                class="text-foreground text-sm hover:text-accent transition-colors">+7
+                                                (383) 333-00-00</a><br>
+                                            <a href="tel:+73833330001"
+                                                class="text-muted-foreground text-sm hover:text-accent transition-colors">+7
+                                                (383) 333-00-01 (оптовый отдел)</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-5">
+                                        <div class="w-10 h-10 bg-accent/10 flex items-center justify-center shrink-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-clock text-accent">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <polyline points="12 6 12 12 16 14"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-sm uppercase tracking-wider mb-1">Режим работы
+                                            </div>
+                                            <p class="text-muted-foreground text-sm leading-relaxed">Понедельник —
+                                                Суббота: 8:00–19:00<br>Воскресенье: 9:00–17:00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-card border border-border p-8">
+                                <h3 class="font-black text-2xl mb-6 font-barlow">ОТПРАВИТЬ ЗАЯВКУ</h3>
+                                <form class="space-y-4">
+                                    <div>
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1.5">Ваше
+                                            имя</label>
+                                        <input type="text" placeholder="Иван Петров"
+                                            class="w-full px-4 py-3 border border-border bg-background text-foreground text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1.5">Телефон</label>
+                                        <input type="tel" placeholder="+7 (___) ___-__-__"
+                                            class="w-full px-4 py-3 border border-border bg-background text-foreground text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1.5">Что
+                                            вас интересует?</label>
+                                        <textarea rows="4"
+                                            placeholder="Опишите, какие материалы вам нужны или задайте вопрос..."
+                                            class="w-full px-4 py-3 border border-border bg-background text-foreground text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors resize-none"></textarea>
+                                    </div>
+                                    <button type="submit"
+                                        class="w-full bg-accent text-white py-4 font-bold uppercase tracking-wider text-sm hover:bg-orange-600 transition-colors flex items-center justify-center gap-2">
+                                        Отправить заявку
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-arrow-right">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                    <p class="text-muted-foreground text-xs text-center leading-relaxed">Нажимая кнопку,
+                                        вы соглашаетесь с <a href="#" class="underline hover:text-accent">политикой
+                                            конфиденциальности</a></p>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Футер -->
+                    <footer class="bg-primary text-primary-foreground">
+                        <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-5">
+                                    <div class="w-8 h-8 bg-accent flex items-center justify-center clip-polygon">
+                                        <span class="text-white font-black text-xs font-barlow">С</span>
+                                    </div>
+                                    <span class="text-lg font-black tracking-widest font-barlow">СТАНДАРТ</span>
+                                </div>
+                                <p class="text-primary-foreground/50 text-xs leading-relaxed">Надёжный поставщик
+                                    строительных материалов в Новосибирске с 2009 года.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-4 text-primary-foreground/60">
+                                    Каталог</h4>
+                                <ul class="space-y-2">
+                                    <li><a href="#catalog"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Кирпич
+                                            и блоки</a></li>
+                                    <li><a href="#catalog"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Цемент
+                                            и смеси</a></li>
+                                    <li><a href="#catalog"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Металлопрокат</a>
+                                    </li>
+                                    <li><a href="#catalog"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Кровля</a>
+                                    </li>
+                                    <li><a href="#catalog"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Утеплители</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-4 text-primary-foreground/60">
+                                    Компания</h4>
+                                <ul class="space-y-2">
+                                    <li><a href="#about"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">О
+                                            нас</a></li>
+                                    <li><a href="#about"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Доставка</a>
+                                    </li>
+                                    <li><a href="#about"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Оптовикам</a>
+                                    </li>
+                                    <li><a href="#about"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Сертификаты</a>
+                                    </li>
+                                    <li><a href="#about"
+                                            class="text-primary-foreground/50 text-sm hover:text-accent transition-colors">Вакансии</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-widest mb-4 text-primary-foreground/60">
+                                    Контакты</h4>
+                                <ul class="space-y-3 text-primary-foreground/50 text-sm">
+                                    <li class="flex items-start gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-map-pin mt-0.5 shrink-0 text-accent">
+                                            <path
+                                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                            </path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                        ул. Промышленная, 14, Новосибирск
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-phone text-accent">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                            </path>
+                                        </svg>
+                                        <a href="tel:+73833330000" class="hover:text-accent transition-colors">+7 (383)
+                                            333-00-00</a>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-clock text-accent">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        Пн–Сб: 8:00–19:00
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border-t border-primary-foreground/10 px-4 md:px-8 py-5">
+                            <div
+                                class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-primary-foreground/30 text-xs">
+                                <span>© 2009–2026 ООО «Стандарт». Все права защищены.</span>
+                                <a href="#" class="hover:text-accent transition-colors">Политика конфиденциальности</a>
+                            </div>
+                        </div>
+                    </footer>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
